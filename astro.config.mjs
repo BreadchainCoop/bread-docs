@@ -123,6 +123,10 @@ export default defineConfig({
                   label: 'Solidarity Tools',
                   items: [{ autogenerate: { directory: 'tools' } }],
               },
+              {
+                  label: 'Portfolio',
+                  items: [{ autogenerate: { directory: 'portfolio' } }],
+              },
               // Posts imported from Paragraph (src/pages/updates/)
               { label: 'Updates', link: '/updates/' },
               { label: 'Contact & Links', link: '/contact/' },

@@ -1,0 +1,33 @@
+---
+/**
+ * Card list for the Portfolio index (`gallery: portfolio` in
+ * src/content/docs/portfolio/index.md). Groups entries by `status`.
+ */
+import { getCollection } from 'astro:content';
+import ProjectCards from './ProjectCards.astro';
+
+const entries = (await getCollection('docs'))
+	.filter((d) => d.id.startsWith('portfolio/') && !d.data.draft)
+	.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99) || a.data.title.localeCompare(b.data.title));
+
+const toCard = (d: (typeof entries)[number]) => ({
+	// docs ids already include the section, e.g. "portfolio/kohaku-extension"
+	id: d.id,
+	data: { title: d.data.title, description: d.data.description },
+	meta: [d.data.client ?? 'In-house', d.data.year].filter(Boolean).join(' · '),
+});
+
+const groups = [
+	{ title: 'Active', status: 'active' },
+	{ title: 'Completed', status: 'completed' },
+	{ title: 'Archived', status: 'archived' },
+].map((g) => ({ ...g, cards: entries.filter((d) => (d.data.status ?? 'active') === g.status).map(toCard) }));
+
+const metaFor = (card: { meta?: string }) => card.meta || undefined;
+---
+
+{
+	groups.map((g) => (
+		<ProjectCards projects={g.cards} title={g.title} basePath="" muted={g.status === 'archived'} metaFor={metaFor} />
+	))
+}

@@ -15,6 +15,24 @@ export const collections = {
 				gallery: z.string().optional(),
 				// Set to false to hide the page actions bar (src/overrides/PageTitle.astro).
 				pageActions: z.boolean().optional(),
+				// Portfolio entries (src/content/docs/portfolio/). See AGENTS.md "Portfolio".
+				client: z.string().optional(),
+				year: z.string().optional(),
+				role: z.array(z.string()).optional(),
+				// Service slugs shared with bread.coop/services (breadcoop-landing src/data/services.ts)
+				services: z
+					.array(
+						z.enum([
+							'smart-contract-development',
+							'stablecoins-community-finance',
+							'web3-app-design-frontend',
+							'messaging-bots-ai-assistants',
+							'workshops-technical-writing',
+						])
+					)
+					.optional(),
+				status: z.enum(['active', 'completed', 'archived']).optional(),
+				links: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
 				// Social card (Open Graph image) fields. See src/lib/og/.
 				og: z
 					.object({

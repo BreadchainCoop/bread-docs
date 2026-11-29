@@ -7,6 +7,7 @@ const SECTIONS: { dir: string; label: string }[] = [
 	{ dir: 'cooperative', label: 'Bread Cooperative' },
 	{ dir: 'get-involved', label: 'Get Involved' },
 	{ dir: 'tools', label: 'Solidarity Tools' },
+	{ dir: 'portfolio', label: 'Portfolio' },
 ];
 
 /**

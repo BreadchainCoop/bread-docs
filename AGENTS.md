@@ -79,7 +79,8 @@ bread-docs/
 │   │   ├── contact.md            # Top-level page: Contact & Links
 │   │   ├── cooperative/          # Bread Cooperative (currency, governance)
 │   │   ├── get-involved/         # Contributors and member projects
-│   │   └── tools/                # Solidarity Fund and Stacks
+│   │   ├── tools/                # Solidarity Fund and Stacks
+│   │   └── portfolio/            # Portfolio: one page per project (see "Portfolio")
 │   ├── content/member-projects/  # Member project profiles (MDX, separate collection)
 │   ├── assets/fonts/             # Pogaca woff2 files (Bread Display, Bread Body), loaded via the Astro Fonts API
 │   ├── lib/docsIndex.ts          # Builds the Markdown site index (/index.md, /llms.txt)
@@ -230,6 +231,18 @@ The script writes the PNG and prints the `image` and `alt` lines to add under th
 
 ---
 
+## Portfolio
+
+`src/content/docs/portfolio/` holds one page per project Bread has built, for clients or in-house. bread.coop/services links here instead of describing past work in its own copy.
+
+- **Frontmatter** (on top of the usual docs fields): `client` (omit for in-house), `year`, `status` (`active` / `completed` / `archived`), `role` (list), `services` (list of service slugs shared with bread.coop: `smart-contract-development`, `stablecoins-community-finance`, `web3-app-design-frontend`, `messaging-bots-ai-assistants`, `workshops-technical-writing`), and `links` (list of `{ label, url }`).
+- **Index:** `portfolio/index.md` sets `gallery: portfolio`, which renders `src/components/PortfolioSection.astro`: cards grouped by `status`, ordered by `sidebar.order`.
+- **Structured data:** `src/routeData.ts` adds schema.org `CreativeWork` JSON-LD to each entry, with `creator` pointing at bread.coop's Organization (`https://bread.coop/#organization`).
+- **CMS:** edited through the Keystatic "Portfolio" collection.
+- To retire a project, change its `status`. Don't delete the page.
+
+---
+
 ## Sidebar Structure
 
 Defined in `astro.config.mjs` via `autogenerate`. Adding a directory under one of these roots automatically includes it:
@@ -240,6 +253,7 @@ Defined in `astro.config.mjs` via `autogenerate`. Adding a directory under one o
 | Bread Cooperative | `src/content/docs/cooperative/` |
 | Get Involved | `src/content/docs/get-involved/` |
 | Solidarity Tools | `src/content/docs/tools/` |
+| Portfolio | `src/content/docs/portfolio/` |
 | Updates (page) | `src/pages/updates/` (imported from Paragraph, see below) |
 | Contact & Links (page) | `src/content/docs/contact.md` |
 
