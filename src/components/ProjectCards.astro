@@ -13,6 +13,8 @@ interface Props {
 	projects: CardEntry[];
 	/** Optional small line above the description, e.g. "Ethereum Foundation · 2025–2026" */
 	metaFor?: (project: CardEntry) => string | undefined;
+	/** Optional small tag above the title, e.g. "Active" */
+	tagFor?: (project: CardEntry) => string | undefined;
 	title?: string;
 	showLogos?: boolean;
 	showAmount?: boolean;
@@ -28,6 +30,7 @@ const {
 	muted = false,
 	basePath = '/projects',
 	metaFor,
+	tagFor,
 } = Astro.props;
 
 const getHref = (id: string) => `${basePath}/${id}/`;
@@ -48,6 +51,9 @@ const getHref = (id: string) => `${basePath}/${id}/`;
 										<div class="card-logo">
 											<Image src={logo} alt={`${project.data.title} logo`} width={44} height={44} />
 										</div>
+									)}
+									{tagFor?.(project) && (
+										<span class={`card-tag card-tag-${tagFor(project)!.toLowerCase()}`}>{tagFor(project)}</span>
 									)}
 									<h3 class="card-title">{project.data.title}</h3>
 									{metaFor?.(project) && <p class="card-meta">{metaFor(project)}</p>}
@@ -199,6 +205,23 @@ const getHref = (id: string) => `${basePath}/${id}/`;
 		width: 2.5rem;
 		height: 2.5rem;
 		object-fit: contain;
+	}
+
+	/* Status tag — square, hairline, like the DS chip */
+	.card-tag {
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.125rem 0.5rem;
+		border: 1px solid var(--bread-border-strong);
+		color: var(--bread-text-muted);
+		margin-bottom: 0.25rem;
+	}
+
+	.card-tag-active {
+		border-color: var(--bread-accent);
+		color: var(--bread-link);
 	}
 
 	.card-meta {
