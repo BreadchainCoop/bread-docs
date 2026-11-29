@@ -3,8 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { projectLogos } from './projectLogos';
 
+// Any entry with a title works: projects-collection entries, or docs pages
+// such as portfolio entries (see PortfolioSection.astro).
+type CardEntry = Pick<CollectionEntry<'projects'>, 'id'> & {
+	data: Pick<CollectionEntry<'projects'>['data'], 'title' | 'description' | 'url' | 'amountContributed'>;
+};
+
 interface Props {
-	projects: CollectionEntry<'projects'>[];
+	projects: CardEntry[];
+	/** Optional small line above the description, e.g. "Ethereum Foundation · 2025–2026" */
+	metaFor?: (project: CardEntry) => string | undefined;
 	title?: string;
 	showLogos?: boolean;
 	showAmount?: boolean;
@@ -19,6 +27,7 @@ const {
 	showAmount = false,
 	muted = false,
 	basePath = '/projects',
+	metaFor,
 } = Astro.props;
 
 const getHref = (id: string) => `${basePath}/${id}/`;
@@ -41,6 +50,7 @@ const getHref = (id: string) => `${basePath}/${id}/`;
 										</div>
 									)}
 									<h3 class="card-title">{project.data.title}</h3>
+									{metaFor?.(project) && <p class="card-meta">{metaFor(project)}</p>}
 									{project.data.description && <p class="card-description">{project.data.description}</p>}
 									{showAmount && project.data.amountContributed && (
 										<p class="card-amount">{project.data.amountContributed}</p>
@@ -189,6 +199,14 @@ const getHref = (id: string) => `${basePath}/${id}/`;
 		width: 2.5rem;
 		height: 2.5rem;
 		object-fit: contain;
+	}
+
+	.card-meta {
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: var(--bread-text-muted);
+		margin: 0;
 	}
 
 	.card-title {
