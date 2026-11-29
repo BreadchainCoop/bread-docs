@@ -25,7 +25,3 @@ Stellar projects need funding that doesn't eat into anyone's principal.
 ## What we built
 
 Coopstable is a stablecoin protocol on Stellar, built with Soroban smart contracts. Users mint cUSD 1:1 by depositing USDC. The collateral earns yield through Blend Capital, and the yield is distributed to cooperative members and projects in regular epochs, while users keep their principal. We also built a TypeScript client and a yield claimer that automates distribution.
-
-:::draft
-Confirm the project status.
-:::
