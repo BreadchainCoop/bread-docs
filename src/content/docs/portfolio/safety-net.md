@@ -4,7 +4,7 @@ description: "Collective financial safety nets in smart contracts, based on the 
 year: "2025–present"
 status: active
 role: [Smart contracts, Web app]
-services: [stablecoins-community-finance, web3-app-design-frontend]
+services: [software-smart-contracts, community-finance, websites-apps-content]
 links:
   - { label: "safety-net repo", url: "https://github.com/BreadchainCoop/safety-net" }
 sidebar:

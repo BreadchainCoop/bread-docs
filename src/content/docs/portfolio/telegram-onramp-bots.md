@@ -4,7 +4,7 @@ description: "Telegram bots that turn local fiat payments into stablecoins throu
 year: "2026"
 status: active
 role: [Bot, Smart contracts]
-services: [messaging-bots-ai-assistants, stablecoins-community-finance]
+services: [software-smart-contracts, community-finance]
 links:
   - { label: "curacao-crypto-onramp-bot", url: "https://github.com/BreadchainCoop/curacao-crypto-onramp-bot" }
   - { label: "stellar-stablecoin-onramp-bot", url: "https://github.com/BreadchainCoop/stellar-stablecoin-onramp-bot" }

@@ -7,13 +7,13 @@ const GALLERY_OPTIONS = [
   { label: 'Portfolio', value: 'portfolio' },
 ]
 
-// Service slugs shared with bread.coop/services (breadcoop-landing src/data/services.ts)
+// Service category slugs shared with bread.coop/services/<slug>
+// (breadcoop-landing src/data/services.ts SERVICE_CATEGORIES)
 const SERVICE_OPTIONS = [
-  { label: 'Smart Contract Development', value: 'smart-contract-development' },
-  { label: 'Stablecoins & Community Finance Protocols', value: 'stablecoins-community-finance' },
-  { label: 'Web3 App Design & Frontend', value: 'web3-app-design-frontend' },
-  { label: 'Private Messaging Bots & AI Assistants', value: 'messaging-bots-ai-assistants' },
-  { label: 'Workshops & Technical Writing', value: 'workshops-technical-writing' },
+  { label: 'Software & Smart Contract Development', value: 'software-smart-contracts' },
+  { label: 'Community Finance Infrastructure', value: 'community-finance' },
+  { label: 'Websites, Mobile Apps & Content', value: 'websites-apps-content' },
+  { label: 'Advisory, Education & Support', value: 'advisory-education-support' },
 ]
 
 // Every docs section shares the same Starlight frontmatter schema; only the

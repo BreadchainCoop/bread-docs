@@ -40,13 +40,22 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	}
 });
 
+// Service categories on bread.coop/services/<slug>. Each category page
+// declares a schema.org Service with the @id below, so portfolio entries
+// point at the services they are evidence of.
 const SERVICE_NAMES: Record<string, string> = {
-	'smart-contract-development': 'Smart Contract Development',
-	'stablecoins-community-finance': 'Stablecoins & Community Finance Protocols',
-	'web3-app-design-frontend': 'Web3 App Design & Frontend',
-	'messaging-bots-ai-assistants': 'Private Messaging Bots & AI Assistants',
-	'workshops-technical-writing': 'Workshops & Technical Writing',
+	'software-smart-contracts': 'Software & Smart Contract Development',
+	'community-finance': 'Community Finance Infrastructure',
+	'websites-apps-content': 'Websites, Mobile Apps & Content',
+	'advisory-education-support': 'Advisory, Education & Support',
 };
+
+const serviceRef = (slug: string) => ({
+	'@type': 'Service',
+	'@id': `https://bread.coop/services/${slug}#service`,
+	name: SERVICE_NAMES[slug] ?? slug,
+	url: `https://bread.coop/services/${slug}`,
+});
 
 function portfolioLd(data: CollectionEntry<'docs'>['data'], url: string) {
 	return {
@@ -58,7 +67,9 @@ function portfolioLd(data: CollectionEntry<'docs'>['data'], url: string) {
 		creator: { '@type': 'Organization', '@id': 'https://bread.coop/#organization', name: 'Bread Cooperative', url: 'https://bread.coop' },
 		...(data.client ? { funder: { '@type': 'Organization', name: data.client } } : {}),
 		...(data.year ? { temporalCoverage: data.year.replace(/\s*[–-]\s*/, '/') } : {}),
-		...(data.services?.length ? { keywords: data.services.map((s) => SERVICE_NAMES[s] ?? s).join(', ') } : {}),
+		...(data.services?.length
+			? { about: data.services.map(serviceRef), keywords: data.services.map((s) => SERVICE_NAMES[s] ?? s) }
+			: {}),
 		...(data.links?.length ? { sameAs: data.links.map((l) => l.url) } : {}),
 	};
 }

@@ -4,7 +4,7 @@ description: "Solidity and Rust building blocks for AVSs: signature-verification
 year: "2024–2025"
 status: completed
 role: [Smart contracts, Rust middleware]
-services: [smart-contract-development]
+services: [software-smart-contracts]
 links:
   - { label: "avs-ecdsa-sol-sdk", url: "https://github.com/BreadchainCoop/avs-ecdsa-sol-sdk" }
   - { label: "bls12381-sol", url: "https://github.com/BreadchainCoop/bls12381-sol" }

@@ -3,7 +3,7 @@ title: mutualaid.fun
 description: "A self-owned, local-first toolkit for running mutual aid."
 status: active
 role: [Design, Build]
-services: [stablecoins-community-finance]
+services: [community-finance]
 links:
   - { label: "mutualaid.fun repo", url: "https://github.com/BreadchainCoop/mutualaid.fun" }
 sidebar:
