@@ -40,21 +40,21 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	}
 });
 
-// Service categories on bread.coop/services/<slug>. Each category page
-// declares a schema.org Service with the @id below, so portfolio entries
-// point at the services they are evidence of.
+// Service categories on bread.coop/services. Each category is a schema.org
+// Service at /services#<slug> (its card's overview modal), so portfolio
+// entries point at the services they are evidence of.
 const SERVICE_NAMES: Record<string, string> = {
 	'software-smart-contracts': 'Software & Smart Contract Development',
 	'community-finance': 'Community Finance Infrastructure',
-	'websites-apps-content': 'Websites, Mobile Apps & Content',
+	'websites-apps-content': 'Websites, Apps & Content',
 	'advisory-education-support': 'Advisory, Education & Support',
 };
 
 const serviceRef = (slug: string) => ({
 	'@type': 'Service',
-	'@id': `https://bread.coop/services/${slug}#service`,
+	'@id': `https://bread.coop/services#${slug}`,
 	name: SERVICE_NAMES[slug] ?? slug,
-	url: `https://bread.coop/services/${slug}`,
+	url: `https://bread.coop/services#${slug}`,
 });
 
 function portfolioLd(data: CollectionEntry<'docs'>['data'], url: string) {

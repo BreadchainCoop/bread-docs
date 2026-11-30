@@ -7,12 +7,12 @@ const GALLERY_OPTIONS = [
   { label: 'Portfolio', value: 'portfolio' },
 ]
 
-// Service category slugs shared with bread.coop/services/<slug>
+// Service category slugs shared with bread.coop/services#<slug>
 // (breadcoop-landing src/data/services.ts SERVICE_CATEGORIES)
 const SERVICE_OPTIONS = [
   { label: 'Software & Smart Contract Development', value: 'software-smart-contracts' },
   { label: 'Community Finance Infrastructure', value: 'community-finance' },
-  { label: 'Websites, Mobile Apps & Content', value: 'websites-apps-content' },
+  { label: 'Websites, Apps & Content', value: 'websites-apps-content' },
   { label: 'Advisory, Education & Support', value: 'advisory-education-support' },
 ]
 

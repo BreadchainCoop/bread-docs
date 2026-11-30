@@ -4,7 +4,7 @@ description: "Our own community currency and participatory budgeting system: dep
 year: "2023–present"
 status: active
 role: [Protocol design, Smart contracts, App, Docs]
-services: [community-finance, websites-apps-content]
+services: [software-smart-contracts, community-finance, websites-apps-content]
 links:
   - { label: "Solidarity Fund app", url: "https://fund.bread.coop" }
   - { label: "solidarity-fund repo", url: "https://github.com/BreadchainCoop/solidarity-fund" }

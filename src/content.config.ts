@@ -19,7 +19,7 @@ export const collections = {
 				client: z.string().optional(),
 				year: z.string().optional(),
 				role: z.array(z.string()).optional(),
-				// Service category slugs shared with bread.coop/services/<slug>
+				// Service category slugs shared with bread.coop/services#<slug>
 				// (breadcoop-landing src/data/services.ts SERVICE_CATEGORIES)
 				services: z
 					.array(
