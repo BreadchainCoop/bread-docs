@@ -5,7 +5,7 @@ client: "Shared Visions (Creative Europe) with Curve Labs"
 year: "2024–present"
 status: active
 role: [Smart contracts, Protocol design, App, Workshops]
-services: [stablecoins-community-finance, workshops-technical-writing]
+services: [community-finance, advisory-education-support]
 links:
   - { label: "O.U.R. COOP on platform.coop", url: "https://platform.coop/blog/o-u-r-coop" }
   - { label: "Shared Visions", url: "https://write.as/shared-visions/" }

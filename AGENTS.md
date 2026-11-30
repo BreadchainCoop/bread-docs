@@ -235,7 +235,7 @@ The script writes the PNG and prints the `image` and `alt` lines to add under th
 
 `src/content/docs/portfolio/` holds one page per project Bread has built, for clients or in-house. bread.coop/services links here instead of describing past work in its own copy.
 
-- **Frontmatter** (on top of the usual docs fields): `client` (omit for in-house), `year`, `status` (`active` / `completed` / `archived`), `role` (list), `services` (list of service slugs shared with bread.coop: `smart-contract-development`, `stablecoins-community-finance`, `web3-app-design-frontend`, `messaging-bots-ai-assistants`, `workshops-technical-writing`), and `links` (list of `{ label, url }`).
+- **Frontmatter** (on top of the usual docs fields): `client` (omit for in-house), `year`, `status` (`active` / `completed` / `archived`), `role` (list), `services` (list of service category slugs shared with bread.coop/services#<slug>: `software-smart-contracts`, `community-finance`, `websites-apps-content`, `advisory-education-support`; the page's CreativeWork JSON-LD links each one with `about`), and `links` (list of `{ label, url }`).
 - **Index:** `portfolio/index.md` sets `gallery: portfolio`, which renders `src/components/PortfolioSection.astro`: one card grid ordered by `sidebar.order`, with each entry's `status` as a tag on its card.
 - **Structured data:** `src/routeData.ts` adds schema.org `CreativeWork` JSON-LD to each entry, with `creator` pointing at bread.coop's Organization (`https://bread.coop/#organization`).
 - **CMS:** edited through the Keystatic "Portfolio" collection.

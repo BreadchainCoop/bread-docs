@@ -4,7 +4,7 @@ description: "Reusable GitHub Actions workflows for Foundry smart contracts: tes
 year: "2025–present"
 status: active
 role: [CI/CD]
-services: [smart-contract-development]
+services: [software-smart-contracts]
 links:
   - { label: "etherform repo", url: "https://github.com/BreadchainCoop/etherform" }
   - { label: "subgraphform repo", url: "https://github.com/BreadchainCoop/subgraphform" }

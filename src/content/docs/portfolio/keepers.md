@@ -4,7 +4,7 @@ description: "Automation that calls maintenance functions on Bread contracts whe
 year: "2026–present"
 status: active
 role: [Automation]
-services: [smart-contract-development]
+services: [software-smart-contracts, advisory-education-support]
 links:
   - { label: "keepers repo", url: "https://github.com/BreadchainCoop/keepers" }
 sidebar:

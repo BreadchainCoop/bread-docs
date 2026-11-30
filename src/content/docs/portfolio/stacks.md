@@ -4,7 +4,7 @@ description: "Onchain savings circles: group rules in a smart contract, automati
 year: "2024–present"
 status: active
 role: [Smart contracts, Design, Web and mobile app]
-services: [stablecoins-community-finance, web3-app-design-frontend]
+services: [community-finance, websites-apps-content]
 links:
   - { label: "Stacks app", url: "https://stacks.bread.coop" }
   - { label: "saving-circles repo", url: "https://github.com/BreadchainCoop/saving-circles" }

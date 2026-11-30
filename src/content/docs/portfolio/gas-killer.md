@@ -5,7 +5,7 @@ client: "In-house, grant-funded (EigenLayer, Gitcoin GG24)"
 year: "2025–2026"
 status: active
 role: [Protocol design, Smart contracts, Node software]
-services: [smart-contract-development]
+services: [software-smart-contracts]
 links:
   - { label: "gaskiller.xyz", url: "https://gaskiller.xyz" }
   - { label: "gas-killer-solidity repo", url: "https://github.com/BreadchainCoop/gas-killer-solidity" }

@@ -5,7 +5,7 @@ client: Stellar (Kickstarter grant)
 year: "2025"
 status: completed
 role: [Smart contracts, Client app, Yield automation]
-services: [stablecoins-community-finance, smart-contract-development]
+services: [software-smart-contracts, community-finance]
 links:
   - { label: "coopstable-contracts", url: "https://github.com/BreadchainCoop/coopstable-contracts" }
   - { label: "coopstable-client", url: "https://github.com/BreadchainCoop/coopstable-client" }

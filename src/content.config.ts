@@ -19,15 +19,15 @@ export const collections = {
 				client: z.string().optional(),
 				year: z.string().optional(),
 				role: z.array(z.string()).optional(),
-				// Service slugs shared with bread.coop/services (breadcoop-landing src/data/services.ts)
+				// Service category slugs shared with bread.coop/services#<slug>
+				// (breadcoop-landing src/data/services.ts SERVICE_CATEGORIES)
 				services: z
 					.array(
 						z.enum([
-							'smart-contract-development',
-							'stablecoins-community-finance',
-							'web3-app-design-frontend',
-							'messaging-bots-ai-assistants',
-							'workshops-technical-writing',
+							'software-smart-contracts',
+							'community-finance',
+							'websites-apps-content',
+							'advisory-education-support',
 						])
 					)
 					.optional(),
