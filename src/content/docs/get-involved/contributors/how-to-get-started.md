@@ -34,3 +34,11 @@ There's no application gate to clear before you can help. The path below is how 
 ---
 
 Not sure whether your skills fit? See [What We Need](/get-involved/contributors/what-we-need/), or just ask in the Discord.
+
+---
+
+## Have a great idea or a proposal that will improve $BREAD and its ecosystem?
+
+Head over to the Contribution section of Discord, check past and ongoing [Initiatives](https://discord.com/channels/649359982424358952/1242650913089261660) and share yours with fellow comrades in the [chat](https://discord.com/channels/649359982424358952/1242650688413241456). Once you have collected some feedback and feel confident about it, create a new [Initiative](https://discord.com/channels/649359982424358952/1242650913089261660) (forum post) in Discord. and use it to share updates, ask for help, etc.
+
+Do you need some funding to execute it? Make a proposal asking for funding in the [Bread Growth Fund](https://app.gardens.fund/gardens/100/0xe33e18b5887cf16ad4e351e98980eb5f50727c31/0x7cc039c127d2e655974f9106567cdb86f7895c87)
