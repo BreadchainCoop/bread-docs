@@ -4,7 +4,7 @@ description: "Workshops, webinars and event programmes on cooperative finance, g
 year: "2024–present"
 status: active
 role: [Curation, Facilitation, Speaking]
-services: [workshops-technical-writing]
+services: [advisory-education-support]
 sidebar:
   order: 16
 og:

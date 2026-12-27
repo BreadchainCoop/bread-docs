@@ -5,7 +5,7 @@ client: Ethereum Foundation
 year: "2025–2026"
 status: completed
 role: [Design, Frontend]
-services: [web3-app-design-frontend]
+services: [websites-apps-content]
 links:
   - { label: "Kohaku Extension repo", url: "https://github.com/ethereum/kohaku-extension" }
   - { label: "Kohaku SDK", url: "https://github.com/ethereum/kohaku" }

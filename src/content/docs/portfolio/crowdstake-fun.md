@@ -5,7 +5,7 @@ client: "In-house, with an Optimism builders grant"
 year: "2024–present"
 status: active
 role: [Protocol design, Smart contracts, App, Telegram mini app]
-services: [stablecoins-community-finance, smart-contract-development, web3-app-design-frontend]
+services: [software-smart-contracts, community-finance, websites-apps-content]
 links:
   - { label: "crowdstake.fun repo", url: "https://github.com/BreadchainCoop/crowdstake.fun" }
   - { label: "builders-dollar repo", url: "https://github.com/BreadchainCoop/builders-dollar" }
