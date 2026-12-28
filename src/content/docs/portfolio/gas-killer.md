@@ -3,7 +3,7 @@ title: Gas Killer
 description: "An AVS that runs heavy Ethereum computation offchain and settles it onchain with one aggregate-signature write, for up to 99% gas savings."
 client: "In-house, grant-funded (EigenLayer, Gitcoin GG24)"
 year: "2025–2026"
-status: active
+status: completed
 role: [Protocol design, Smart contracts, Node software]
 services: [software-smart-contracts]
 links:
