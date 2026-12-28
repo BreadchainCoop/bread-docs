@@ -4,7 +4,7 @@ description: "A multi-org framework for AI assistants that live in Slack, Telegr
 year: "2026–present"
 status: active
 role: [Framework, Agents, Hosting]
-services: [messaging-bots-ai-assistants]
+services: [software-smart-contracts]
 links:
   - { label: "labor.fun repo", url: "https://github.com/BreadchainCoop/labor.fun" }
 sidebar:

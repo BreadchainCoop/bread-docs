@@ -4,7 +4,7 @@ description: "A private Signal bot for voice transcription and group translation
 year: "2026–present"
 status: active
 role: [Design, Build, TEE hosting]
-services: [messaging-bots-ai-assistants]
+services: [software-smart-contracts]
 links:
   - { label: "sigstack-bot repo", url: "https://github.com/BreadchainCoop/sigstack-bot" }
   - { label: "sigstack-near repo", url: "https://github.com/BreadchainCoop/sigstack-near" }
