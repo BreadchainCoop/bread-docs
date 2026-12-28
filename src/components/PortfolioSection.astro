@@ -1,0 +1,27 @@
+---
+/**
+ * Card list for the Portfolio index (`gallery: portfolio` in
+ * src/content/docs/portfolio/index.md). One grid, ordered by `sidebar.order`,
+ * with each entry's `status` shown as a tag on its card.
+ */
+import { getCollection } from 'astro:content';
+import ProjectCards from './ProjectCards.astro';
+
+const STATUS_LABELS = { active: 'Active', completed: 'Completed', archived: 'Archived' } as const;
+
+const cards = (await getCollection('docs'))
+	.filter((d) => d.id.startsWith('portfolio/') && !d.data.draft)
+	.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99) || a.data.title.localeCompare(b.data.title))
+	.map((d) => ({
+		// docs ids already include the section, e.g. "portfolio/kohaku-extension"
+		id: d.id,
+		data: { title: d.data.title, description: d.data.description },
+		meta: [d.data.client ?? 'In-house', d.data.year].filter(Boolean).join(' · '),
+		tag: STATUS_LABELS[d.data.status ?? 'active'],
+	}));
+
+const metaFor = (card: { meta?: string }) => card.meta || undefined;
+const tagFor = (card: { tag?: string }) => card.tag;
+---
+
+<ProjectCards projects={cards} basePath="" metaFor={metaFor} tagFor={tagFor} />

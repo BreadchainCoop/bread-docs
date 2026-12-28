@@ -28,7 +28,40 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		{ tag: 'meta', attrs: { name: 'twitter:image', content: image.href } },
 		{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: alt } }
 	);
+
+	// Portfolio entries: schema.org CreativeWork, credited to the same
+	// Organization (@id) that bread.coop declares.
+	if (route.id.startsWith('portfolio/')) {
+		route.head.push({
+			tag: 'script',
+			attrs: { type: 'application/ld+json' },
+			content: JSON.stringify(portfolioLd(route.entry.data, new URL(`/${route.id}/`, context.site).href)),
+		});
+	}
 });
+
+const SERVICE_NAMES: Record<string, string> = {
+	'smart-contract-development': 'Smart Contract Development',
+	'stablecoins-community-finance': 'Stablecoins & Community Finance Protocols',
+	'web3-app-design-frontend': 'Web3 App Design & Frontend',
+	'messaging-bots-ai-assistants': 'Private Messaging Bots & AI Assistants',
+	'workshops-technical-writing': 'Workshops & Technical Writing',
+};
+
+function portfolioLd(data: CollectionEntry<'docs'>['data'], url: string) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'CreativeWork',
+		name: data.title,
+		description: data.description,
+		url,
+		creator: { '@type': 'Organization', '@id': 'https://bread.coop/#organization', name: 'Bread Cooperative', url: 'https://bread.coop' },
+		...(data.client ? { funder: { '@type': 'Organization', name: data.client } } : {}),
+		...(data.year ? { temporalCoverage: data.year.replace(/\s*[–-]\s*/, '/') } : {}),
+		...(data.services?.length ? { keywords: data.services.map((s) => SERVICE_NAMES[s] ?? s).join(', ') } : {}),
+		...(data.links?.length ? { sameAs: data.links.map((l) => l.url) } : {}),
+	};
+}
 
 /** Alt text that reads the card as rendered, e.g. "Our Manifesto. What drives our Cooperative." */
 async function cardAlt(card: CardContent) {

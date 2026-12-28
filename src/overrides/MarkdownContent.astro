@@ -2,6 +2,7 @@
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import YieldRecipientsList from '../components/YieldRecipientsList.astro';
 import MemberProjectsSection from '../components/MemberProjectsSection.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
 
 const gallery = Astro.locals.starlightRoute.entry.data.gallery;
 ---
@@ -11,6 +12,7 @@ const gallery = Astro.locals.starlightRoute.entry.data.gallery;
   {gallery && <hr class="gallery-divider" />}
   {gallery === 'yield-recipients' && <YieldRecipientsList />}
   {gallery === 'member-projects' && <MemberProjectsSection />}
+  {gallery === 'portfolio' && <PortfolioSection />}
 </Default>
 
 <style>
